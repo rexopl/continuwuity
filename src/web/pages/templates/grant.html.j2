@@ -11,7 +11,7 @@ Zgoda dla aplikacji / Authorize client
 {%- block content -%}
 {% let client_name = client_metadata.client_name.as_deref().unwrap_or("Unknown application") %}
 <div class="panel narrow">
-    <h1>Połącz {{ client_name }} / Authorize {{ client_name }}</h1>
+    <h1><span lang="pl">Połącz {{ client_name }}</span> / Authorize {{ client_name }}</h1>
     <div class="avatars">
         <div class="red-avatar">
             {{ user_avatar }}
@@ -53,7 +53,7 @@ Zgoda dla aplikacji / Authorize client
         {% if let Some(device_code) = device_code %}
             <input type="hidden" name="device_code" value="{{ device_code }}">
         {% endif %}
-        <button type="submit">Kontynuuj / Continue</button>
+        <button type="submit"><span lang="pl">Kontynuuj</span> / Continue</button>
     </form>
 </div>
 {%- endblock -%}

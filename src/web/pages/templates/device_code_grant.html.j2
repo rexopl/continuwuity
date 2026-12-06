@@ -10,22 +10,22 @@ Autoryzacja urządzenia / Authorize client
 
 {%- block content -%}
 <div class="panel narrow">
-    <h1>Połącz urządzenie / Authorize device</h1>
+    <h1><span lang="pl">Połącz urządzenie</span> / Authorize device</h1>
     {{ user_card }}
     {% match body %}
         {% when DeviceCodeGrantBody::Lookup { user_code_error }  %}
             <p>
-                Wpisz kod pokazany na urządzeniu lub w aplikacji. / Enter the code displayed on your device or in the app.
+                <span lang="pl">Wpisz kod pokazany na urządzeniu lub w aplikacji.</span> / Enter the code displayed on your device or in the app.
             </p>
             <p>
-                <em class="negative">Nigdy nie wpisuj kodu podanego przez inną osobę. / Never enter a code given to you by someone else.</em>
-                Administrator serwera nigdy nie poprosi Cię o wpisanie tutaj kodu. / Your server administrator will never ask you to enter a code here.
+                <em class="negative"><span lang="pl">Nigdy nie wpisuj kodu podanego przez inną osobę.</span> / Never enter a code given to you by someone else.</em>
+                <span lang="pl">Administrator serwera nigdy nie poprosi Cię o wpisanie tutaj kodu.</span> / Your server administrator will never ask you to enter a code here.
             </p>
 
             <form method="post">
                 <p>
                     <div class="user-code">
-                        <label for="user_code">Kod weryfikacyjny / Validation code</label>
+                        <label for="user_code"><span lang="pl">Kod weryfikacyjny</span> / Validation code</label>
                         <input
                             type="text"
                             id="user_code"
@@ -37,14 +37,14 @@ Autoryzacja urządzenia / Authorize client
                         >
                     </div>
                     {% if user_code_error %}
-                        <small class="error">Nieprawidłowy kod / Invalid code</small>
+                        <small class="error"><span lang="pl">Nieprawidłowy kod</span> / Invalid code</small>
                     {% endif %}
                 </p>
                 <input type="hidden" name="stage" value="lookup">
-                <button type="submit">Kontynuuj / Continue</button>
+                <button type="submit"><span lang="pl">Kontynuuj</span> / Continue</button>
             </form>
         {% when DeviceCodeGrantBody::Success %}
-            <p>Zgoda w przeglądarce została zapisana. Wróć do aplikacji i sprawdź, czy połączenie się powiodło. / Authorization in the browser is complete. Return to the app and check whether it connected.</p>
+            <p><span lang="pl">Zgoda w przeglądarce została zapisana. Wróć do aplikacji i sprawdź, czy połączenie się powiodło.</span> / Authorization in the browser is complete. Return to the app and check whether it connected.</p>
     {% endmatch %}
 </div>
 {% endblock %}
