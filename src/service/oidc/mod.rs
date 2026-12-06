@@ -318,7 +318,7 @@ impl Service {
 	pub async fn complete_session(
 		&self,
 		claims: &Claims,
-		supplied_user_id: Option<OwnedUserId>,
+		_supplied_user_id: Option<OwnedUserId>,
 	) -> Result<SessionCompletionStatus, &'static str> {
 		let Some(OidcClient { config, .. }) = self.client.as_ref() else {
 			return Err("Delegated authentication is not enabled on this server.");
@@ -344,27 +344,8 @@ impl Service {
 		{
 			UserId::parse(format!("@{localpart}:{}", self.services.globals.server_name()))
 				.expect("saved localpart should be valid")
-		} else if config.prompt_for_localpart {
-			if let Some(supplied_user_id) = supplied_user_id {
-				supplied_user_id
-			} else {
-				return Ok(SessionCompletionStatus::NeedsUserId);
-			}
-		} else if let Some(preferred_username) = all_claims
-			.get(&config.preferred_username_claim)
-			.and_then(|claim| claim.as_str())
-		{
-			self.identify_claimed_local_user(preferred_username)
-				.await
-				.map(ClaimedLocalUser::into_user_id)
-				.map_err(|err| {
-					error!("Preferred username claim is not a valid localpart: {err}");
-					"Your preferred username could not be converted to a valid Matrix user ID. \
-					 Contact your homeserver's administrator."
-				})?
 		} else {
-			error!("Preferred username claim was not present or was not a string");
-			return Err(Self::SERVER_MISCONFIGURED);
+			return Err("Konto czatu nie jest jeszcze połączone. Opiekun może utworzyć konto w panelu rodziny SantuOS ID.");
 		};
 
 		info!(?subject, ?user_id, "User {user_id} successfully authorized with OIDC");
@@ -376,18 +357,7 @@ impl Service {
 				false
 			},
 			| AccountStatus::NotFound => {
-				// Create a new shadow user
-				self.services
-					.users
-					.create_local_account(&user_id, None, None, None, None)
-					.await
-					.map_err(|err| {
-						error!("Failed to create a shadow user for {user_id}: {err}");
-						Self::SERVER_MISCONFIGURED
-					})?;
-
-				info!(?subject, ?user_id, "Shadow user created for {user_id}");
-				true
+				return Err("Powiązane konto czatu nie istnieje. Skontaktuj się z administratorem.");
 			},
 			| AccountStatus::Deactivated => {
 				return Err("Your account has been deactivated.");
