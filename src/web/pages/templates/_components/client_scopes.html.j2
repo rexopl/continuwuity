@@ -2,9 +2,9 @@
     {% for scope in scopes %}
         {% match scope %}
             {% when Scope::ClientApi %}
-                <li>Send messages and interact with chatrooms on your behalf</li>
+                <li><span lang="pl">Wysyłanie wiadomości i korzystanie z pokoi czatu w Twoim imieniu</span> <span lang="en">(Send messages and interact with chatrooms on your behalf)</span></li>
             {% when Scope::Device(_) %}
-                <li>Access your Matrix account</li>
+                <li><span lang="pl">Dostęp do Twojego konta Matrix</span> <span lang="en">(Access your Matrix account)</span></li>
         {% endmatch %}
     {% endfor %}
 </ul>

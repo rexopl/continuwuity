@@ -5,13 +5,13 @@
 {%- endblock -%}
 
 {%- block title -%}
-Authorize client
+Zgoda dla aplikacji / Authorize client
 {%- endblock -%}
 
 {%- block content -%}
 {% let client_name = client_metadata.client_name.as_deref().unwrap_or("Unknown application") %}
 <div class="panel narrow">
-    <h1>Authorize {{ client_name }}</h1>
+    <h1>Połącz {{ client_name }} / Authorize {{ client_name }}</h1>
     <div class="avatars">
         <div class="red-avatar">
             {{ user_avatar }}
@@ -22,30 +22,29 @@ Authorize client
         {{ Avatar::for_client(client_metadata) }}
     </div>
     <div class="identity">
-        Signed in as <code>{{ user_id }}</code>. <a href="{{ crate::ROUTE_PREFIX }}/account/logout?{{ logout_query }}">Switch accounts</a>
+        Zalogowano jako / Signed in as <code>{{ user_id }}</code>. <a href="{{ crate::ROUTE_PREFIX }}/account/logout?{{ logout_query }}">Zmień konto / Switch accounts</a>
     </div>
     <p>
-        <b>{{ client_name }}</b> (<a href="{{ client_metadata.client_uri }}">{{ client_metadata.client_uri.domain().unwrap() }}</a>) would like
-        your permission to:
+        <b>{{ client_name }}</b> (<a href="{{ client_metadata.client_uri }}">{{ client_metadata.client_uri.domain().unwrap() }}</a>) prosi o zgodę na / requests permission to:
         {{ scopes }}
     </p>
     {% match (&client_metadata.policy_uri, &client_metadata.tos_uri) %}
         {% when (Some(policy_uri), Some(tos_uri)) %}
             <p>
-                {{ client_name }}'s <a href="{{ policy_uri }}">policies</a>
-                and <a href="{{ tos_uri }}">terms of service</a> apply.
+                Obowiązują / Apply: <a href="{{ policy_uri }}">polityki / policies</a>
+                i / and <a href="{{ tos_uri }}">regulamin / terms of service</a> {{ client_name }}.
             </p>
         {% when (Some(policy_uri), None) %}
             <p>
-                {{ client_name }}'s <a href="{{ policy_uri }}">policies</a> apply.
+                Obowiązują / Apply: <a href="{{ policy_uri }}">polityki / policies</a> {{ client_name }}.
             </p>
         {% when (None, Some(tos_uri)) %}
             <p>
-                {{ client_name }}'s <a href="{{ tos_uri }}">terms of service</a> apply.
+                Obowiązuje / Applies: <a href="{{ tos_uri }}">regulamin / terms of service</a> {{ client_name }}.
             </p>
         {% when (None, None) %}
             <p>
-                Make sure you trust {{ client_name }} with access to your data.
+                Upewnij się, że ufasz aplikacji {{ client_name }}, zanim udzielisz jej dostępu do danych. / Make sure you trust {{ client_name }} with access to your data.
             </p>
     {% endmatch %}
 
@@ -54,7 +53,7 @@ Authorize client
         {% if let Some(device_code) = device_code %}
             <input type="hidden" name="device_code" value="{{ device_code }}">
         {% endif %}
-        <button type="submit">Continue</button>
+        <button type="submit">Kontynuuj / Continue</button>
     </form>
 </div>
 {%- endblock -%}
