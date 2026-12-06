@@ -122,14 +122,6 @@ pub enum ClaimedLocalUser {
 	New(OwnedUserId),
 }
 
-impl ClaimedLocalUser {
-	fn into_user_id(self) -> OwnedUserId {
-		match self {
-			| Self::Existing(user_id) | Self::New(user_id) => user_id,
-		}
-	}
-}
-
 #[async_trait]
 impl crate::Service for Service {
 	fn build(args: crate::Args<'_>) -> Result<Arc<Self>> {
