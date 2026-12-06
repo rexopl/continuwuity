@@ -22,29 +22,29 @@ Zgoda dla aplikacji / Authorize client
         {{ Avatar::for_client(client_metadata) }}
     </div>
     <div class="identity">
-        Zalogowano jako / Signed in as <code>{{ user_id }}</code>. <a href="{{ crate::ROUTE_PREFIX }}/account/logout?{{ logout_query }}">Zmień konto / Switch accounts</a>
+        <span lang="pl">Zalogowano jako</span> / Signed in as <code>{{ user_id }}</code>. <a href="{{ crate::ROUTE_PREFIX }}/account/logout?{{ logout_query }}"><span lang="pl">Zmień konto</span> / Switch accounts</a>
     </div>
     <p>
-        <b>{{ client_name }}</b> (<a href="{{ client_metadata.client_uri }}">{{ client_metadata.client_uri.domain().unwrap() }}</a>) prosi o zgodę na / requests permission to:
+        <b>{{ client_name }}</b> (<a href="{{ client_metadata.client_uri }}">{{ client_metadata.client_uri.domain().unwrap() }}</a>) <span lang="pl">prosi o zgodę na</span> / requests permission to:
         {{ scopes }}
     </p>
     {% match (&client_metadata.policy_uri, &client_metadata.tos_uri) %}
         {% when (Some(policy_uri), Some(tos_uri)) %}
             <p>
-                Obowiązują / Apply: <a href="{{ policy_uri }}">polityki / policies</a>
-                i / and <a href="{{ tos_uri }}">regulamin / terms of service</a> {{ client_name }}.
+                <span lang="pl">Obowiązują</span> / Apply: <a href="{{ policy_uri }}"><span lang="pl">polityki</span> / policies</a>
+                <span lang="pl">i</span> / and <a href="{{ tos_uri }}"><span lang="pl">regulamin</span> / terms of service</a> {{ client_name }}.
             </p>
         {% when (Some(policy_uri), None) %}
             <p>
-                Obowiązują / Apply: <a href="{{ policy_uri }}">polityki / policies</a> {{ client_name }}.
+                <span lang="pl">Obowiązują</span> / Apply: <a href="{{ policy_uri }}"><span lang="pl">polityki</span> / policies</a> {{ client_name }}.
             </p>
         {% when (None, Some(tos_uri)) %}
             <p>
-                Obowiązuje / Applies: <a href="{{ tos_uri }}">regulamin / terms of service</a> {{ client_name }}.
+                <span lang="pl">Obowiązuje</span> / Applies: <a href="{{ tos_uri }}"><span lang="pl">regulamin</span> / terms of service</a> {{ client_name }}.
             </p>
         {% when (None, None) %}
             <p>
-                Upewnij się, że ufasz aplikacji {{ client_name }}, zanim udzielisz jej dostępu do danych. / Make sure you trust {{ client_name }} with access to your data.
+                <span lang="pl">Upewnij się, że ufasz aplikacji {{ client_name }}, zanim udzielisz jej dostępu do danych.</span> / Make sure you trust {{ client_name }} with access to your data.
             </p>
     {% endmatch %}
 
