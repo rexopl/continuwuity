@@ -86,7 +86,7 @@ async fn route_login(
 		let (session, redirect_url) = services
 			.oidc
 			.begin_session(match intent {
-				| Some(LoginIntent::SwitchAccounts) => Some(CoreAuthPrompt::SelectAccount),
+				| Some(LoginIntent::SwitchAccounts) => Some(CoreAuthPrompt::Login),          // Rauthy ignoruje select_account, a prompt=login wymusza nowe logowanie (łączenie konta dziecka z przeglądarki zalogowanej jako opiekun)
 				| _ if reauthenticate => Some(CoreAuthPrompt::Consent),
 				| _ => None,
 			})
